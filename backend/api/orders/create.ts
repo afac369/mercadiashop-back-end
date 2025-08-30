@@ -25,7 +25,7 @@ export default async function handler(req: any, res: any) {
       .in("id", ids)
       .execute();
 
-    const priceLookup = new Map(products.map((p) => [p.id, p]));
+    const priceLookup = new Map(products.map(p => [p.id, p]));
     let total = 0;
     for (const it of items) {
       const p = priceLookup.get(it.product_id);
@@ -34,22 +34,14 @@ export default async function handler(req: any, res: any) {
     }
 
     const orderInsert = {
-      email: email || null,
-      session_id: session_id || null,
-      status: "pending",
-      currency,
-      total_cents: total,
-      payment_provider: "mp",
-      provider_payment_id: null as string | null
+      email: email || null, session_id: session_id || null, status: "pending",
+      currency, total_cents: total, payment_provider: "mp", provider_payment_id: null as string | null
     };
-
     const { data: orderInserted } = await supa.from<OrderRow[]>("orders").insert(orderInsert).execute();
     const order = orderInserted[0];
 
     const orderItems = items.map(it => ({
-      order_id: order.id,
-      product_id: it.product_id,
-      quantity: it.quantity,
+      order_id: order.id, product_id: it.product_id, quantity: it.quantity,
       unit_price_cents: priceLookup.get(it.product_id)?.price_cents ?? 0
     }));
     await supa.from("order_items").insert(orderItems).execute();
