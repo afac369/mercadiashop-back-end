@@ -8,6 +8,7 @@
   },
   "devDependencies": {
     "@types/node": "20.11.30",
+    "@vercel/node": "^5.3.17",
     "typescript": "5.4.5"
   },
   "scripts": {
