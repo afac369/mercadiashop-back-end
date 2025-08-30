@@ -1,11 +1,10 @@
-import type { VercelRequest, VercelResponse } from "@vercel/node";
 import { receiver } from "../../lib/qstash";
 import { supa } from "../../lib/supabase";
 import { sendOrderEmail } from "../../lib/email";
 
 type OrderEmailRow = { email: string | null; total_cents: number | null };
 
-export default async function handler(req: VercelRequest, res: VercelResponse) {
+export default async function handler(req: any, res: any) {
   if (req.method !== "POST") return res.status(405).end("Method Not Allowed");
 
   try {

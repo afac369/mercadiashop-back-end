@@ -1,4 +1,3 @@
-import type { VercelRequest, VercelResponse } from "@vercel/node";
 import { supa } from "../../lib/supabase";
 import { handlePreflight, setCors } from "../../lib/cors";
 
@@ -7,7 +6,7 @@ type Body = { email?: string; session_id?: string; currency?: string; items: Ite
 type ProductRow = { id: string; price_cents: number; currency: string; name: string };
 type OrderRow = { id: string };
 
-export default async function handler(req: VercelRequest, res: VercelResponse) {
+export default async function handler(req: any, res: any) {
   if (handlePreflight(req, res)) return;
   if (req.method !== "POST") { setCors(res); return res.status(405).end("Method Not Allowed"); }
   setCors(res);
@@ -20,7 +19,6 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     const items = parsed?.items ?? [];
     if (!Array.isArray(items) || items.length === 0) return res.status(400).json({ ok: false, message: "items vacíos" });
 
-    // Trae precios de productos
     const ids = items.map(i => i.product_id);
     const { data: products } = await supa.from<ProductRow[]>("products")
       .select("id, price_cents, currency, name")
@@ -35,7 +33,6 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       total += (p.price_cents || 0) * it.quantity;
     }
 
-    // Crea orden + items
     const orderInsert = {
       email: email || null,
       session_id: session_id || null,

@@ -34,7 +34,6 @@ export const supa = {
           body: q.body
         });
         if (!res.ok) throw new Error(`${res.status} ${await res.text()}`);
-        // algunos endpoints devuelven vacío en POST
         const text = await res.text();
         const data = text ? (JSON.parse(text) as T) : (null as unknown as T);
         return { data };
