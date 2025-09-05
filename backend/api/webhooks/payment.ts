@@ -1,5 +1,5 @@
-import { supa } from "../../lib/supabase";
-import { qstash } from "../../lib/qstash";
+import { supa } from "../../lib/supabase.js";
+import { qstash } from "../../lib/qstash.js";
 
 export default async function handler(req: any, res: any) {
   if (req.method !== "POST") return res.status(405).end("Method Not Allowed");

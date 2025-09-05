@@ -1,5 +1,5 @@
-import { supa } from "../../lib/supabase";
-import { handlePreflight, setCors } from "../../lib/cors";
+import { supa } from "../../lib/supabase.js";
+import { handlePreflight, setCors } from "../../lib/cors.js";
 
 type Item = { product_id: string; quantity: number };
 type Body = { email?: string; session_id?: string; currency?: string; items: Item[] };
@@ -25,7 +25,7 @@ export default async function handler(req: any, res: any) {
       .in("id", ids)
       .execute();
 
-    const priceLookup = new Map(products.map(p => [p.id, p]));
+    const priceLookup = new Map(products.map((p: { id: string, price_cents: number }) => [p.id, p]));
     let total = 0;
     for (const it of items) {
       const p = priceLookup.get(it.product_id);

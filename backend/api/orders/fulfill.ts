@@ -1,6 +1,6 @@
-import { receiver } from "../../lib/qstash";
-import { supa } from "../../lib/supabase";
-import { sendOrderEmail } from "../../lib/email";
+import { receiver } from "../../lib/qstash.js";
+import { supa } from "../../lib/supabase.js";
+import { sendOrderEmail } from "../../lib/email.js";
 
 type OrderEmailRow = { email: string | null; total_cents: number | null };
 
