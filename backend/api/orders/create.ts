@@ -39,6 +39,7 @@ export default async function handler(req: any, res: any) {
     };
     const { data: orderInserted } = await supa.from<OrderRow[]>("orders").insert(orderInsert).execute();
     const order = orderInserted[0];
+    if (!order) return res.status(500).json({ ok: false, message: "no se pudo crear la orden" });
 
     const orderItems = items.map(it => ({
       order_id: order.id, product_id: it.product_id, quantity: it.quantity,
